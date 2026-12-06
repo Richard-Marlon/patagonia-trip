@@ -245,6 +245,70 @@
   .session-info{display:flex; gap:10px; align-items:center; font-family:var(--font-mono); font-size:11.5px; color:var(--forest);}
   .auth-msg{min-height:14px; font-size:11px; color:var(--rust); margin:0;}
 
+  /* manual de viagem */
+  .header-link{
+    display:inline-block; margin-top:14px;
+    font-family:var(--font-mono); font-size:12px;
+    color:var(--paper); background:var(--forest);
+    border:2px solid var(--ink); padding:7px 14px; text-decoration:none;
+  }
+  .header-link:hover{background:var(--rust);}
+  .manual{margin:60px 0 20px; scroll-margin-top:110px;}
+  .manual > h2{font-size:28px; margin:0 0 4px; text-transform:uppercase;}
+  .manual-intro{font-size:15px; margin:0 0 14px;}
+  .manual-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 18px;}
+  .manual-actions .hint{font-family:var(--font-mono); font-size:11px; color:var(--forest);}
+  .alert{
+    background:var(--paper); border-left:5px solid var(--rust);
+    padding:12px 16px; margin:12px 0; font-size:14.5px;
+  }
+  .alert strong{display:block; color:var(--rust); font-family:var(--font-display); letter-spacing:0.04em; text-transform:uppercase; font-size:15px;}
+  .alert.ok{border-left-color:var(--forest);}
+  .alert.ok strong{color:var(--forest);}
+  details.cat{
+    background:var(--paper-dark); border:2px solid var(--ink);
+    margin:14px 0; box-shadow:4px 4px 0 rgba(44,42,32,0.15);
+  }
+  details.cat summary{
+    cursor:pointer; list-style:none; padding:14px 18px;
+    display:flex; align-items:center; gap:12px;
+    font-family:var(--font-display); letter-spacing:0.04em; text-transform:uppercase; font-size:18px;
+  }
+  details.cat summary::-webkit-details-marker{display:none;}
+  details.cat summary .num{font-family:var(--font-mono); font-size:12px; color:var(--rust); font-weight:700;}
+  details.cat summary .count{margin-left:auto; font-family:var(--font-mono); font-size:11px; color:var(--forest); letter-spacing:0; text-transform:none;}
+  details.cat summary .count.full{color:var(--rust); font-weight:700;}
+  details.cat summary::after{content:"+"; font-family:var(--font-mono); font-size:18px; color:var(--forest); width:16px; text-align:center;}
+  details.cat[open] summary::after{content:"−";}
+  details.cat[open] summary{border-bottom:1px dashed var(--stitch);}
+  .cat-body{padding:6px 20px 18px; font-size:14.5px;}
+  .cat-body h3{font-family:var(--font-mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--glacier); margin:18px 0 6px;}
+  .cat-body p{margin:6px 0;}
+  .cat-body ol, .cat-body ul.plain{margin:6px 0; padding-left:22px;}
+  .cat-body ol li, .cat-body ul.plain li{margin-bottom:4px;}
+  ul.check{list-style:none; margin:6px 0; padding:0;}
+  ul.check li{margin:0 0 6px;}
+  ul.check label{display:flex; gap:9px; align-items:flex-start; cursor:pointer;}
+  ul.check input{accent-color:var(--rust); width:16px; height:16px; margin-top:4px; flex:none; cursor:pointer;}
+  ul.check input:checked + span{text-decoration:line-through; text-decoration-color:var(--rust); opacity:0.7;}
+  .tag{
+    display:inline-block; font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+    letter-spacing:0.05em; text-transform:uppercase; padding:0 5px; margin-left:4px;
+    border:1px solid currentColor; border-radius:2px; vertical-align:1px; white-space:nowrap;
+  }
+  .tag.ob{color:var(--rust);}
+  .tag.cf{color:var(--gold);}
+  table.mtable{width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0;}
+  table.mtable th{text-align:left; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--forest); border-bottom:2px solid var(--ink); padding:6px 6px;}
+  table.mtable td{padding:7px 6px; border-bottom:1px dashed var(--stitch); vertical-align:top;}
+  table.mtable td:first-child{font-weight:700;}
+  .manual-src{font-size:12.5px; font-style:italic; color:var(--forest); margin-top:16px;}
+
+  @media (max-width:600px){
+    .cat-body{padding:6px 14px 16px;}
+    details.cat summary{font-size:16px; padding:12px 14px;}
+  }
+
   @media (max-width:600px){
     .stage-body{padding:20px 18px;}
     .photo{height:190px;}
@@ -258,6 +322,7 @@
     <div class="eyebrow">Diário de Expedição · Casal</div>
     <h1>Patagônia</h1>
     <p>Punta Arenas — Puerto Natales — Torres del Paine — El Calafate — El Chaltén — Punta Arenas — Ushuaia — e volta · 10 a 21 de janeiro de 2027</p>
+    <a class="header-link" href="#manual">📘 Manual de viagem e checklists</a>
   </div>
 </header>
 
@@ -502,6 +567,342 @@
     <div class="note">Hospedagens (a revisar, não somadas ao total acima): Puerto Natales R$ 600,00 · El Calafate R$ 1.100,00 · El Chaltén R$ 1.100,00 · Punta Arenas R$ 300,00 · Ushuaia a definir.</div>
     <div class="note">Valores aproximados (câmbio out/2026: 1.000 CLP ≈ R$ 5,20; 1.000 ARS ≈ R$ 3,30). Entradas de parques confirmadas para 2026; tarifas de 2027 ainda não publicadas. Faltam: navegação no Canal Beagle, hospedagem em Ushuaia, aluguel do carro e permiso para a Argentina.</div>
   </div>
+
+  <section class="manual" id="manual">
+    <div class="eyebrow">Richard &amp; Jessika · Embarque 09/01/2027</div>
+    <h2>Manual de viagem</h2>
+    <p class="manual-intro">Tudo o que precisa estar pronto antes e durante a viagem: documentos, carro, fronteira, trilhas e emergências. Carro: Kia Sorento, reserva nº 828, locação de 10/01 a 21/01.</p>
+    <div class="manual-actions">
+      <a class="map-btn" href="docs/Manual_Viagem_Patagonia_2027.pdf" target="_blank" rel="noopener">📄 Baixar PDF para imprimir</a>
+      <span class="hint">As marcações desta lista ficam salvas só neste aparelho.</span>
+    </div>
+    <p class="manual-intro" style="font-size:13.5px"><span class="tag ob">obrigatório</span> exigido por lei, autoridade ou contrato · <span class="tag cf">confirmar</span> depende de confirmação oficial ou da locadora · sem selo = recomendado. Reconfirme as fontes oficiais 60, 30 e 7 dias antes e na véspera.</p>
+
+    <div class="alert">
+      <strong>1) Autorização da locadora para ir à Argentina</strong>
+      Peça agora, por escrito, com seguro válido lá e documentos do veículo. Muitas locadoras chilenas não permitem a travessia ou cobram taxa e exigem pedido antecipado. Sem o documento em mãos, não cruze.
+    </div>
+    <div class="alert">
+      <strong>2) Ingressos 2027 dos parques do Chile</strong>
+      A venda para 2027 (incluindo Torres del Paine) ainda não estava aberta em novembro de 2026. Verifique <a href="https://pasesparques.cl" target="_blank" rel="noopener">pasesparques.cl</a> toda semana.
+    </div>
+
+    <details class="cat" id="m-docs">
+      <summary><span class="num">01</span> Documentos <span class="count"></span></summary>
+      <div class="cat-body">
+        <div class="alert ok"><strong>Recomendação</strong>Leve passaporte (com folga de 6 meses de validade) mesmo que o RG seja aceito: evita dúvida do agente e serve em locadora, hotel e câmbio. Brasileiros não precisam de visto para turismo no Chile e na Argentina (até 90 dias); valem passaporte ou RG em bom estado com menos de 10 anos (ou CIN física). A CNH não vale como identidade.</div>
+        <h3>Cada viajante (Richard e Jessika)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Passaporte e RG/CIN físicos <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>CNH física válida (a digital pode não ser aceita) <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Permissão Internacional para Dirigir (PID), se a locadora ou a fronteira pedir <span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Cartão do seguro viagem impresso, com telefone 24 h <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Cópia colorida de passaporte e RG (uma na mala, outra na bolsa) + fotos offline no celular, incluindo CNH e seguro</span></label></li>
+        </ul>
+        <h3>Da viagem</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Passagens de ida e comprovante de saída do Chile/Brasil, impressos <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Reservas e comprovantes de hospedagem impressos, com endereço e telefone</span></label></li>
+          <li><label><input type="checkbox"><span>Voucher/contrato do carro nº 828 e comprovante de pagamento <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>E-mail da locadora autorizando a Argentina + seguro RC/Carta Verde válido lá <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Seguro viagem com cobertura médica e repatriação (e trilhas, se houver exclusão) <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Ingressos e reservas dos parques <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Comprovantes financeiros (a imigração pode pedir) e lista de emergência impressa <span class="tag ob">obrigatório</span></span></label></li>
+        </ul>
+        <h3>O que a locadora costuma exigir</h3>
+        <p>CNH válida, identidade, cartão de crédito internacional <strong>em nome do condutor</strong> com limite livre para a caução, às vezes PID e idade ou tempo mínimo de habilitação. Peça a lista por e-mail e cadastre a Jessika como segunda condutora. Quem providencia os documentos de circulação na Argentina é a locadora (pode ter custo e prazo) <span class="tag cf">confirmar</span>.</p>
+      </div>
+    </details>
+
+    <details class="cat" id="m-aero">
+      <summary><span class="num">02</span> Aeroporto e conexão <span class="count"></span></summary>
+      <div class="cat-body">
+        <h3>Antes de sair de casa</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Check-in online (cerca de 48 h antes) e cartão de embarque no celular + cópia impressa <span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Malas pesadas em casa, dentro do limite do bilhete <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Documentos, remédios e power bank só na bagagem de mão <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Chegar a Confins com 3 h de antecedência (voo às 6h) e conferir o app do voo antes de sair</span></label></li>
+        </ul>
+        <h3>No aeroporto, em ordem</h3>
+        <ol>
+          <li>Ache o voo no painel e o balcão da companhia (ou <em>bag drop</em>, se já fez check-in online).</li>
+          <li>Informe o destino final (Punta Arenas) e confirme se a mala segue até lá ou se precisa retirar em Santiago <span class="tag cf">confirmar</span>.</li>
+          <li>Confira a etiqueta (SCL ou PUQ, nome, voo), guarde o canhoto e fotografe mala e etiqueta.</li>
+          <li>Segurança: retire cinto, metais e eletrônicos grandes; líquidos dentro do limite da ANAC <span class="tag cf">confirmar</span>.</li>
+          <li>Polícia Federal (saída do Brasil); confirme com a companhia a ordem em relação à segurança.</li>
+          <li>Portão: pode mudar. Olhe painel e app a cada 20–30 min e esteja lá 40–60 min antes da decolagem <span class="tag cf">confirmar</span>.</li>
+        </ol>
+        <h3>Santiago (SCL)</h3>
+        <p>Desembarque → imigração (PDI) → retirada de malas, se necessário → SAG/Aduana → reencaminhar malas → portão para Punta Arenas. O fluxo varia conforme o bilhete <span class="tag cf">confirmar</span>; confira o tempo mínimo de conexão. Preencha a <strong>Declaração Jurada SAG</strong> digital (<a href="https://ingresoachile.cl" target="_blank" rel="noopener">ingresoachile.cl</a>) antes de pousar e declare todos os alimentos <span class="tag ob">obrigatório</span>.</p>
+        <h3>Se algo der errado</h3>
+        <p><strong>Atraso, cancelamento ou conexão perdida:</strong> vá ao balcão da companhia antes da fila geral, peça reacomodação por escrito, avise locadora e hospedagem. <strong>Bagagem extraviada:</strong> registre o PIR no balcão <em>Baggage Services</em> antes de sair da área, com canhoto e endereço da hospedagem. Guarde todos os recibos.</p>
+      </div>
+    </details>
+
+    <details class="cat" id="m-bag">
+      <summary><span class="num">03</span> Bagagem (por pessoa) <span class="count"></span></summary>
+      <div class="cat-body">
+        <p>Lavar roupa uma vez no meio da viagem. Sistema de 3 camadas: <strong>base</strong> sintética/térmica (evite algodão), <strong>isolante</strong> (fleece) e <strong>proteção</strong> (impermeável + corta-vento). Ponha e tire camadas antes de suar ou esfriar: o clima muda em minutos.</p>
+        <table class="mtable">
+          <tr><th>Grupo</th><th>Itens</th></tr>
+          <tr><td>Calçados</td><td>Bota de trekking impermeável já amaciada <span class="tag ob">obrigatório</span>; tênis de dirigir/cidade; chinelo; tênis reserva</td></tr>
+          <tr><td>Meias</td><td>4 comuns, 3 térmicas, 5 de trekking</td></tr>
+          <tr><td>Íntimas e dormir</td><td>8 a 10 peças de secagem rápida; 2 pijamas quentes</td></tr>
+          <tr><td>Parte superior</td><td>4 camisetas de trekking, 3 térmicas, 2 manga longa, 2 fleeces, 1 moletom, <strong>jaqueta impermeável</strong> <span class="tag ob">obrigatório</span>, corta-vento, jaqueta térmica leve</td></tr>
+          <tr><td>Parte inferior</td><td>2 calças de trekking, 2 térmicas, 2 casuais, calça impermeável, 1–2 bermudas</td></tr>
+          <tr><td>Acessórios</td><td>2 pares de luvas (leve e impermeável), gorro, boné, óculos UV, 2 buffs, mochila de ataque 20–30 L com capa de chuva, toalha de microfibra, 5 sacos estanques, necessaire</td></tr>
+        </table>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Cada um leva um conjunto completo de roupas na bagagem de mão (se a mala sumir)</span></label></li>
+          <li><label><input type="checkbox"><span>Malas etiquetadas por fora e por dentro, com espaço livre para souvenirs</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-saude">
+      <summary><span class="num">04</span> Saúde e primeiros socorros <span class="count"></span></summary>
+      <div class="cat-body">
+        <p>Este manual não recomenda automedicação: itens e doses são definidos com médico ou farmacêutico, informando o roteiro (frio, trilhas, longas distâncias).</p>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Medicamentos de uso contínuo: quantidade da viagem + 3 a 5 dias, <strong>na bagagem de mão</strong>, embalagem original, com receita (princípio ativo e posologia) <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span> regras de Chile e Argentina</span></label></li>
+          <li><label><input type="checkbox"><span>Analgésico, antitérmico, enjoo, gastrointestinal e antialérgico, conforme orientação</span></label></li>
+          <li><label><input type="checkbox"><span>Curativos, gaze, micropore, antisséptico, kit para bolhas e pomada para atrito</span></label></li>
+          <li><label><input type="checkbox"><span>Protetor solar FPS alto e protetor labial; manta térmica de emergência (1 por pessoa)</span></label></li>
+          <li><label><input type="checkbox"><span>Cartão na carteira: nome, doses, alergias e contato de emergência</span></label></li>
+          <li><label><input type="checkbox"><span>Medicamento refrigerado: avise a companhia e use bolsa térmica <span class="tag cf">confirmar</span></span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-comida">
+      <summary><span class="num">05</span> Alimentação, água e alimentos na fronteira <span class="count"></span></summary>
+      <div class="cat-body">
+        <p><strong>Leve:</strong> garrafa de 1 L por pessoa, barras de proteína e cereal, snacks industrializados fechados, sachês de eletrólitos (conforme orientação), lanche de emergência na mochila, potes e talheres, sacos para lixo (não deixe lixo no parque) <span class="tag ob">obrigatório</span>. Castanhas e frutas secas só se declarar: podem ser retidas <span class="tag cf">confirmar</span>.</p>
+        <p><strong>Água:</strong> trilha curta 1–1,5 L; trilha longa 2–3 L por pessoa, em goles a cada 15–20 min mesmo sem sede (no frio a sede diminui). No carro, 2 L extras por pessoa e lanches. Sinais de alerta (tontura, dor de cabeça, urina escura): pare, hidrate e descanse. Café da manhã reforçado antes de trilhas, lanche a cada 1–2 h; peça marmita na hospedagem na véspera.</p>
+        <h3>Na dúvida, declare</h3>
+        <table class="mtable">
+          <tr><th>Onde</th><th>Regra</th></tr>
+          <tr><td>Chile (SAG) <span class="tag ob">obrigatório</span></td><td>Declare qualquer produto de origem animal ou vegetal, em qualquer quantidade (digital e gratuito). Frutas, sementes, mel e artesanato natural são citados como proibidos. Não declarar gera multa.</td></tr>
+          <tr><td>Argentina (SENASA) <span class="tag ob">obrigatório</span></td><td>Proibidos sem autorização: carnes, embutidos, mel, alimentos caseiros ou sem rótulo. Laticínios com embalagem de fábrica são permitidos.</td></tr>
+          <tr><td>Fronteira de carro <span class="tag ob">obrigatório</span></td><td>Também há controle na estrada. Consuma ou descarte frutas, ovos e carnes antes do posto; leve só industrializados fechados. Na volta, declare o que comprou na Argentina.</td></tr>
+        </table>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Não levar frutas frescas, carnes, queijos, sementes nem mel do Brasil</span></label></li>
+          <li><label><input type="checkbox"><span>Reler as páginas do SAG e do SENASA 30 dias antes e na véspera <span class="tag ob">obrigatório</span></span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-eletro">
+      <summary><span class="num">06</span> Eletrônicos e conectividade <span class="count"></span></summary>
+      <div class="cat-body">
+        <p>Chile e Argentina usam 220 V; o plugue brasileiro pode não encaixar, leve adaptador universal <span class="tag cf">confirmar</span>.</p>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Celulares com backup, 2 carregadores, 3 cabos, 2 adaptadores e carregador veicular USB</span></label></li>
+          <li><label><input type="checkbox"><span>Power bank carregado na bagagem de mão <span class="tag ob">obrigatório</span>; lanterna de cabeça com pilhas reservas; relógio Garmin e câmera com cartões (opcional)</span></label></li>
+          <li><label><input type="checkbox"><span>Internet: eSIM (confira se o celular aceita e se cobre a Patagônia), chip local ou roaming. Em Torres del Paine, estradas e trilhas pode não haver sinal</span></label></li>
+          <li><label><input type="checkbox"><span>Offline: mapas (Punta Arenas, Natales, Paine, Calafate, Chaltén e rodovias entre eles), tradutor com espanhol, apps da companhia, da locadora e do banco funcionando no exterior <span class="tag ob">obrigatório</span>, documentos acessíveis sem internet</span></label></li>
+          <li><label><input type="checkbox"><span>Anotar em papel cidades e distâncias entre postos de combustível</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-dinheiro">
+      <summary><span class="num">07</span> Dinheiro e pagamentos <span class="count"></span></summary>
+      <div class="cat-body">
+        <p>Não dependa de um meio só: 2 cartões de crédito (bancos diferentes), 1 de débito e dinheiro, guardados em lugares separados; cada um com seu cartão e dinheiro.</p>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Cartão em nome do condutor com limite para a <strong>caução</strong> (valor, forma de bloqueio e prazo de liberação vêm da locadora); fotografe o comprovante <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Avisar bancos, liberar compras e saques internacionais, 2FA funcionando e telefones de bloqueio anotados <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Moeda forte (valor a seu critério), pequena quantia em pesos chilenos ao chegar e reais para a volta</span></label></li>
+          <li><label><input type="checkbox"><span>Pesos argentinos: saque, câmbio ou cartão. Câmbio e cobrança do cartão brasileiro lá variam: <strong>confirme com seu banco</strong> <span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Nem todo posto, cidade pequena ou parque aceita cartão estrangeiro, e caixas podem estar vazios: tenha dinheiro para 2 dias ao chegar a Natales e El Calafate <span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Ao pagar no cartão, escolha cobrança em moeda local; confira tarifas de saque</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-carro">
+      <summary><span class="num">08</span> Aluguel do carro (Kia Sorento, nº 828) <span class="count"></span></summary>
+      <div class="cat-body">
+        <h3>Pergunte por e-mail antes da viagem</h3>
+        <p>Documentos exigidos na retirada · caução · seguros incluídos e franquias (vidros, pneus, roubo e <strong>danos em rípio</strong>) <span class="tag cf">confirmar</span> · autorização, seguro e documentos para a Argentina, com custo e prazo <span class="tag ob">obrigatório</span> · horário de abertura no domingo 10/01 e atendimento na madrugada <span class="tag cf">confirmar</span> · condutores autorizados · cobrança por km excedido ou atraso · combustível (gasolina ou diesel, tanque cheio-cheio) · telefone de assistência 24 h.</p>
+        <h3>Inspeção na retirada</h3>
+        <p>Faça vídeo contínuo ao redor do carro e fotografe cada item. Exija que toda avaria seja anotada no formulário <strong>antes</strong> de assinar.</p>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Modelo, placa e nº da reserva conferem com o contrato <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>4 pneus (desgaste, bolhas, cortes, calibragem), estepe cheio, macaco, chave de roda e triângulo <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Para-brisa e vidros (pequenos impactos são comuns em rípio), pintura, para-choques e rodas <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Faróis, lanternas, limpadores, painel sem luzes de falha, ar-condicionado e aquecimento</span></label></li>
+          <li><label><input type="checkbox"><span>Odômetro e marcador de combustível fotografados <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Documentos do carro dentro dele; saber abrir o tanque e o que fazer em pane</span></label></li>
+          <li><label><input type="checkbox"><span>Assinar só depois de todas as avarias registradas e fotografar o termo assinado <span class="tag ob">obrigatório</span></span></label></li>
+        </ul>
+        <h3>Na estrada</h3>
+        <ul class="plain">
+          <li><strong>Combustível:</strong> nunca abaixo da metade; abasteça antes de trechos longos (Punta Arenas → Natales; Calafate → Chaltén) e confirme se o posto aceita cartão.</li>
+          <li><strong>Rípio:</strong> abaixo de 60–70 km/h, freie cedo, mantenha distância (pedras) e reduza ao cruzar outro carro. Cheque a pressão dos pneus a cada 2–3 dias ou após rípio.</li>
+          <li><strong>Vento lateral:</strong> duas mãos no volante; cuidado ao abrir a porta (dano por vento costuma não ser coberto) <span class="tag cf">confirmar</span>.</li>
+          <li><strong>Animais</strong> (guanacos, ovelhas, cavalos): atenção ao amanhecer, ao entardecer e à noite; reduza gradualmente, sem desviar bruscamente <span class="tag ob">obrigatório</span>. Evite dirigir à noite.</li>
+          <li>Cinto para todos <span class="tag ob">obrigatório</span>; luzes baixas conforme a lei local <span class="tag cf">confirmar</span>; respeite limites (multas chegam via locadora, no cartão) <span class="tag ob">obrigatório</span>; <strong>álcool zero</strong> na Argentina e limite muito baixo no Chile <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span>; pare a cada 2 h ou 150–200 km.</li>
+        </ul>
+        <h3>Devolução</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Confirmar data, hora e local da devolução</span></label></li>
+          <li><label><input type="checkbox"><span>Tanque conforme o contrato, com recibo <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Retirar todos os pertences</span></label></li>
+          <li><label><input type="checkbox"><span>Inspeção final com o funcionário, comparando com o registro de saída <span class="tag ob">obrigatório</span>; fotos e vídeo com odômetro e combustível</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Comprovante de devolução assinado antes de sair</strong> <span class="tag ob">obrigatório</span>; acompanhar a liberação da caução no extrato</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-fronteira">
+      <summary><span class="num">09</span> Fronteira Chile ↔ Argentina de carro <span class="count"></span></summary>
+      <div class="cat-body">
+        <div class="alert"><strong>Regra de ouro</strong>Não saia do Chile com o carro alugado sem autorização documental expressa da locadora. Cruzar sem ela pode violar o contrato, anular o seguro e impedir a passagem.</div>
+        <p><strong>Documentos:</strong> passaporte/RG de todos os ocupantes · CNH física (e PID, se exigida) · registro do carro, contrato em seu nome e autorização da locadora · seguro RC válido na Argentina (Carta Verde/Mercosul; confirme o que a locadora emite) <span class="tag cf">confirmar</span> · declarações SAG/SENASA. Mantenha tudo à mão, não no porta-malas.</p>
+        <h3>Ida (Chile → Argentina)</h3>
+        <ol>
+          <li>Abasteça e esvazie o carro de frutas, ovos e carnes.</li>
+          <li>Posto chileno: todos passam pela saída migratória; entregue à Aduana os documentos do carro e a autorização; receba o registro de saída do veículo.</li>
+          <li>Posto argentino (poucos km): todos passam pela Migraciones; na aduana, entregue documentos e seguro e receba o <strong>comprovante de importação temporária do veículo</strong> (guarde: será devolvido na saída).</li>
+          <li>Declare alimentos (o SENASA pode inspecionar carro e bagagem) e aguarde a liberação da cancela.</li>
+        </ol>
+        <h3>Volta (Argentina → Chile)</h3>
+        <p>Devolva o comprovante de importação temporária · saída e entrada migratórias de todos · declare ao SAG tudo de origem animal ou vegetal, inclusive lanches comprados na Argentina · entregue documentos e autorização à aduana chilena · carro limpo de terra e plantas.</p>
+        <p><strong>Antes do dia:</strong> confira o horário do passo escolhido, se está aberto (clima/obras) e a fila prevista <span class="tag cf">confirmar</span>; tenha caneta e pesos para eventuais taxas.</p>
+      </div>
+    </details>
+
+    <details class="cat" id="m-trilhas">
+      <summary><span class="num">10</span> Trilhas e parques <span class="count"></span></summary>
+      <div class="cat-body">
+        <p><strong>Regras gerais:</strong> comece cedo, defina horário-limite de retorno (mesmo sem alcançar o objetivo), avise a hospedagem do plano e confira vento e chuva na véspera, reavaliando se houver ventos fortes <span class="tag ob">obrigatório</span>. Leve 3 camadas, gorro, luvas, bota impermeável, mochila de ataque, lanterna, kit de primeiros socorros, capa de chuva, 2–3 L de água por pessoa, comida extra, mapa offline e documento. Trate a água de córregos. Proibido fumar, acender fogo e deixar lixo.</p>
+        <table class="mtable">
+          <tr><th>Local</th><th>O que verificar</th></tr>
+          <tr><td>Torres del Paine</td><td>Ingresso online em <a href="https://pasesparques.cl" target="_blank" rel="noopener">pasesparques.cl</a> (tarifas novas desde maio/2026; venda 2027 a confirmar) <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span>. Registro com passaporte/RG e CNH na portaria. Circuitos W/Macizo exigem reserva de refúgio/camping. Mirador Base Torres: ~20 km ida e volta, 8–9 h <span class="tag cf">confirmar</span>. Pergunte na portaria o horário-limite de entrada.</td></tr>
+          <tr><td>El Chaltén (PN Los Glaciares)</td><td>Passe pelo Centro de Visitantes para mapa e clima; confirme regras e registro <span class="tag cf">confirmar</span>. Documento e cópias no celular.</td></tr>
+          <tr><td>Fitz Roy / Laguna de los Tres</td><td>20–25 km ida e volta, 8–10 h, subida final íngreme <span class="tag cf">confirmar</span>. Saia entre 6h e 7h em dia de boa previsão, ritmo constante, pausas a cada 1–2 h, guarde energia para a descida e combinem o horário-limite.</td></tr>
+          <tr><td>Perito Moreno</td><td>~80 km de El Calafate. Ingresso ao parque (valor e horários no site oficial) <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span>. Barco e minitrekking exigem reserva e documento com foto. Ventos fortes nas passarelas. Volte com luz do dia e tanque cheio.</td></tr>
+          <tr><td>Punta Arenas</td><td>Frio e vento; pesos para pequenas despesas. Passeio às ilhas (pinguins): confirmar época e reserva <span class="tag cf">confirmar</span>.</td></tr>
+          <tr><td>Puerto Natales</td><td>Reserve com antecedência barcos, Cueva del Milodón e estâncias <span class="tag cf">confirmar</span>. Compre mantimentos e abasteça antes do parque; confira clima e estrada.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="cat" id="m-emerg">
+      <summary><span class="num">11</span> Segurança e emergências <span class="count"></span></summary>
+      <div class="cat-body">
+        <table class="mtable">
+          <tr><th>País</th><th>Serviço</th><th>Número</th></tr>
+          <tr><td>Chile</td><td>Ambulância (SAMU) / Bombeiros / Carabineros / PDI</td><td><a href="tel:131">131</a> / <a href="tel:132">132</a> / <a href="tel:133">133</a> / <a href="tel:134">134</a></td></tr>
+          <tr><td>Chile</td><td>Emergência marítima</td><td><a href="tel:137">137</a></td></tr>
+          <tr><td>Argentina</td><td>Emergência nacional</td><td><a href="tel:911">911</a></td></tr>
+          <tr><td>Argentina</td><td>Médica (SAME, varia por local) / Bombeiros / Polícia</td><td><a href="tel:107">107</a> / <a href="tel:100">100</a> / <a href="tel:101">101</a> <span class="tag cf">confirmar</span></td></tr>
+        </table>
+        <p>No Chile o 911 não é oficial: use 131, 132 ou 133. Em áreas remotas pode não haver sinal: avise sempre alguém do roteiro e do horário de retorno.</p>
+        <div class="alert ok"><strong>Em qualquer emergência</strong>1) Segurança primeiro · 2) ligue para o serviço local · 3) avise seguro e locadora · 4) fotografe e documente · 5) guarde todos os comprovantes.</div>
+        <table class="mtable">
+          <tr><th>Situação</th><th>O que fazer</th></tr>
+          <tr><td>Acidente</td><td>Pisca-alerta e triângulo; veja feridos (não mova os graves, salvo risco imediato); ligue 131/133 (Chile) ou 911/107 (Argentina); não saia sem autorização da polícia; fotografe cena e placas; avise a locadora; <strong>obtenha cópia do boletim</strong> (exigido para seguro e franquia) <span class="tag ob">obrigatório</span>.</td></tr>
+          <tr><td>Pneu furado</td><td>Pare em local plano e seguro, pisca-alerta, freio de mão e triângulo; se não souber trocar, chame a locadora; depois cheque a pressão e avise do dano.</td></tr>
+          <tr><td>Pane</td><td>Sinalize e ligue para a assistência 24 h informando o local exato; fique com agasalhos, água e lanche; sem sinal, peça ajuda a outros carros.</td></tr>
+          <tr><td>Perda de documentos</td><td>Boletim na polícia local; consulado do Brasil para documento provisório; use as cópias; avise companhia aérea e locadora.</td></tr>
+          <tr><td>Roubo</td><td>Não reaja; faça o boletim; bloqueie cartões e celular; avise seguro e locadora; nada de valor visível no carro.</td></tr>
+          <tr><td>Problema de saúde</td><td>Ligue 131 (Chile) ou 911/107 (Argentina) e o seguro viagem (hospitais da rede e autorização); guarde recibos e laudos; não se automedique.</td></tr>
+          <tr><td>Hipotermia</td><td>(tremor intenso, confusão, fala arrastada) Saia do vento e da chuva, troque roupa molhada, cubra com camadas e manta térmica, bebida morna e açucarada se consciente; se não melhorar, chame socorro.</td></tr>
+          <tr><td>Desidratação</td><td>Descanse abrigado, água em goles; tontura intensa, confusão, vômitos ou desmaio: atendimento médico.</td></tr>
+          <tr><td>Queda em trilha</td><td>Não ande com dor forte ou suspeita de fratura; peça ajuda a caminhantes e guarda-parques (CONAF/Parque Nacional); ligue para a emergência com o local exato; mantenha a pessoa aquecida e imóvel.</td></tr>
+          <tr><td>Perda de sinal ou clima brusco</td><td>Volte ao último ponto conhecido se for seguro; use mapas offline e GPS. Vista as camadas impermeáveis ao primeiro sinal de vento ou chuva, evite cristas expostas e retorne ou abrigue-se se necessário.</td></tr>
+          <tr><td>Estrada fechada</td><td>Consulte Vialidad (Chile e Argentina) e a hospedagem antes de sair; procure a cidade mais próxima e avise a locadora se afetar a devolução.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="cat" id="m-crono">
+      <summary><span class="num">12</span> Cronograma de preparação <span class="count"></span></summary>
+      <div class="cat-body">
+        <h3>60 dias antes (cerca de 10/11/2026)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Confirmar roteiro e hospedagens; reservar o que esgota (refúgios, passeios) <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Conferir validade de passaporte/RG; contratar seguro viagem (médico, repatriação, trilhas) <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Escrever à locadora: autorização de fronteira, valores, seguros e documentos <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Verificar a abertura de venda de ingressos de Torres del Paine <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Consultar médico/farmácia sobre medicamentos e vacinas</span></label></li>
+        </ul>
+        <h3>30 dias antes (cerca de 10/12/2026)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Reconfirmar voos e salvar localizadores; reconfirmar por escrito a autorização de fronteira <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Emitir a PID no Detran, se exigida <span class="tag cf">confirmar</span>; comprar eSIM/chip; avisar bancos e checar limites</span></label></li>
+          <li><label><input type="checkbox"><span>Comprar equipamentos que faltam e testar as botas</span></label></li>
+          <li><label><input type="checkbox"><span>Reler regras do SAG e do SENASA e definir o que NÃO vai na bagagem <span class="tag ob">obrigatório</span></span></label></li>
+        </ul>
+        <h3>15 dias antes (cerca de 25/12/2026)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Lista de bagagem; comprar medicamentos conforme orientação profissional</span></label></li>
+          <li><label><input type="checkbox"><span>Imprimir documentos e montar a pasta de viagem <span class="tag ob">obrigatório</span>; baixar mapas offline e apps; ver a previsão geral de janeiro</span></label></li>
+        </ul>
+        <h3>7 dias antes (cerca de 02/01/2027)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Reconfirmar hospedagens, ingressos e passeios <span class="tag ob">obrigatório</span>; checar notícias de greves, bloqueios e estradas <span class="tag cf">confirmar</span></span></label></li>
+          <li><label><input type="checkbox"><span>Primeira versão da mala, com pesagem; carregar e atualizar eletrônicos; cópias físicas e digitais dos documentos <span class="tag ob">obrigatório</span></span></label></li>
+        </ul>
+        <h3>3 dias antes (cerca de 06/01) e véspera (08/01)</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Previsão para Punta Arenas; fechar a mala e conferir o peso <span class="tag ob">obrigatório</span>; combinar a ida para Confins; pagar contas</span></label></li>
+          <li><label><input type="checkbox"><span>Check-in online <span class="tag ob">obrigatório</span><span class="tag cf">confirmar</span>; Declaração Jurada SAG digital e lista de alimentos <span class="tag ob">obrigatório</span></span></label></li>
+          <li><label><input type="checkbox"><span>Carregar tudo; separar documentos, cartões e dinheiro na bolsa de mão <span class="tag ob">obrigatório</span>; conferir app do voo e transporte</span></label></li>
+          <li><label><input type="checkbox"><span>Deixar roteiro e cópias dos documentos com um familiar; dormir cedo</span></label></li>
+        </ul>
+        <h3>Embarque (sáb 09/01) e chegada (dom 10/01, madrugada)</h3>
+        <p>Siga a seção “Aeroporto e conexão” · casa trancada, gás e luz conferidos · casaco leve e meia confortável no voo. Em Santiago: imigração, SAG/Aduana e novo check-in <span class="tag cf">confirmar</span>. Em Punta Arenas: eSIM/chip e pesos chilenos; retirada do carro com inspeção completa e autorização de fronteira em mãos <span class="tag ob">obrigatório</span>; abasteça e compre água e lanches antes de sair da cidade.</p>
+        <h3>Rotina de cada dia da viagem</h3>
+        <ul class="plain">
+          <li>Previsão de tempo e vento <span class="tag ob">obrigatório</span>; celular, power bank e relógio carregados</li>
+          <li>Combustível acima de 1/2 tanque, água e lanches</li>
+          <li>Documentos e cartões conferidos <span class="tag ob">obrigatório</span>; reserva/ingresso do dia conferido <span class="tag cf">confirmar</span></li>
+          <li>Horário de saída e horário-limite de retorno definidos; hospedagem avisada (trilha longa)</li>
+        </ul>
+        <h3>Devolução e retorno</h3>
+        <p>Devolução conforme a seção do carro <span class="tag ob">obrigatório</span> · aeroporto com antecedência; conferir conexão e portão em Santiago <span class="tag ob">obrigatório</span> · declarar alimentos e bens na volta ao Brasil conforme Receita Federal/Vigiagro <span class="tag cf">confirmar</span> · guardar comprovantes para reembolso do seguro.</p>
+      </div>
+    </details>
+
+    <details class="cat" id="m-final">
+      <summary><span class="num">13</span> Checklist final (véspera e porta de casa) <span class="count"></span></summary>
+      <div class="cat-body">
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Passaportes/RG, CNHs, passagens e localizadores, reservas, voucher do carro 828, <strong>autorização escrita da locadora</strong>, seguro e telefone 24 h, comprovantes, cópias e lista de emergência</span></label></li>
+          <li><label><input type="checkbox"><span>Cartões (2 de crédito e 1 de débito), dinheiro em 3 lugares, telefones de bloqueio</span></label></li>
+          <li><label><input type="checkbox"><span>Bota, jaqueta impermeável e corta-vento, térmicas, fleece, meias de trekking, gorro, luvas, buff, boné, óculos, mochila de ataque com capa, lanterna, garrafas, toalha</span></label></li>
+          <li><label><input type="checkbox"><span>Remédios na embalagem original, receitas, kit de primeiros socorros, protetores, material para bolhas</span></label></li>
+          <li><label><input type="checkbox"><span>Celulares, carregadores, power bank, adaptadores, eSIM ativo, mapas offline, câmera, carregador veicular</span></label></li>
+          <li><label><input type="checkbox"><span>Nada de origem animal/vegetal sem declarar; lista do SAG pronta</span></label></li>
+          <li><label><input type="checkbox"><span>Portas e janelas trancadas, gás e luz conferidos, lixo retirado, alguém com cópia do roteiro</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="cat" id="m-fontes">
+      <summary><span class="num">14</span> Fontes oficiais</summary>
+      <div class="cat-body">
+        <table class="mtable">
+          <tr><th>Tema</th><th>Link</th></tr>
+          <tr><td>Passaporte e saída do Brasil</td><td><a href="https://www.gov.br/pf" target="_blank" rel="noopener">gov.br/pf</a> · <a href="https://www.gov.br/mre" target="_blank" rel="noopener">gov.br/mre</a></td></tr>
+          <tr><td>Aeroporto e companhia</td><td><a href="https://www.bhairport.com.br" target="_blank" rel="noopener">bhairport.com.br</a> · <a href="https://www.latam.com" target="_blank" rel="noopener">latam.com</a></td></tr>
+          <tr><td>Chile: imigração, SAG, aduana</td><td><a href="https://www.pdichile.cl" target="_blank" rel="noopener">pdichile.cl</a> · <a href="https://serviciomigraciones.cl" target="_blank" rel="noopener">serviciomigraciones.cl</a> · <a href="https://ingresoachile.cl" target="_blank" rel="noopener">ingresoachile.cl</a> · <a href="https://www.sag.gob.cl" target="_blank" rel="noopener">sag.gob.cl</a> · <a href="https://www.aduana.cl" target="_blank" rel="noopener">aduana.cl</a></td></tr>
+          <tr><td>Argentina: migração, SENASA, aduana</td><td><a href="https://www.argentina.gob.ar/interior/migraciones" target="_blank" rel="noopener">migraciones</a> · <a href="https://www.argentina.gob.ar/senasa/informacion-al-viajero" target="_blank" rel="noopener">SENASA — viajero</a> · <a href="https://www.argentina.gob.ar/arca" target="_blank" rel="noopener">ARCA</a></td></tr>
+          <tr><td>Parques</td><td><a href="https://pasesparques.cl" target="_blank" rel="noopener">pasesparques.cl</a> · <a href="https://parquetorresdelpaine.cl" target="_blank" rel="noopener">parquetorresdelpaine.cl</a> · <a href="https://www.conaf.cl" target="_blank" rel="noopener">conaf.cl</a> · <a href="https://www.parquesnacionales.gob.ar" target="_blank" rel="noopener">parquesnacionales.gob.ar</a></td></tr>
+          <tr><td>Estradas</td><td><a href="https://www.vialidad.gob.cl" target="_blank" rel="noopener">vialidad.gob.cl</a> · <a href="https://www.argentina.gob.ar/obras-publicas/vialidad-nacional" target="_blank" rel="noopener">Vialidad Nacional</a></td></tr>
+          <tr><td>Emergências (Argentina)</td><td><a href="https://www.argentina.gob.ar/tema/emergencias" target="_blank" rel="noopener">argentina.gob.ar/tema/emergencias</a></td></tr>
+        </table>
+        <div class="alert ok"><strong>Ainda precisa de verificação</strong>Ingressos 2027 dos parques do Chile (venda não aberta em nov/2026) e tarifas · condições e custo da autorização da locadora · seguro de saúde exigido pela Argentina (fontes de 2026 indicam exigência) · regras de bagagem e check-in da companhia · câmbio e pagamento no cartão na Argentina.</div>
+        <p class="manual-src">Elaborado a partir de fontes públicas (nov/2026). Não substitui orientação oficial, médica, da locadora ou da companhia aérea.</p>
+      </div>
+    </details>
+  </section>
 
 </main>
 
@@ -873,6 +1274,33 @@
     }
     saveCache(etapas);
     renderAll();
+  });
+
+  // ---------- manual de viagem (checklists locais, por aparelho) ----------
+  const MANUAL_KEY = "patagonia2027-manual";
+  let manualState = {};
+  try{ manualState = JSON.parse(localStorage.getItem(MANUAL_KEY)) || {}; }catch(e){ manualState = {}; }
+
+  function updateManualCount(details){
+    const boxes = details.querySelectorAll('ul.check input[type="checkbox"]');
+    const countEl = details.querySelector('summary .count');
+    if (!countEl || !boxes.length) return;
+    const done = Array.from(boxes).filter(b => b.checked).length;
+    countEl.textContent = `${done}/${boxes.length}`;
+    countEl.classList.toggle('full', done === boxes.length);
+  }
+
+  document.querySelectorAll('.manual details.cat').forEach(details => {
+    details.querySelectorAll('ul.check input[type="checkbox"]').forEach((box, i) => {
+      const key = `${details.id}-${i}`;
+      box.checked = !!manualState[key];
+      box.addEventListener('change', () => {
+        if (box.checked) manualState[key] = true; else delete manualState[key];
+        try{ localStorage.setItem(MANUAL_KEY, JSON.stringify(manualState)); }catch(e){}
+        updateManualCount(details);
+      });
+    });
+    updateManualCount(details);
   });
 
   // ---------- inicialização ----------
